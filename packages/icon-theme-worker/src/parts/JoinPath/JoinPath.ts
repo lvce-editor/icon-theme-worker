@@ -7,10 +7,10 @@ export const joinPath = (...parts: readonly string[]): string => {
       merged = part
     } else if (merged.endsWith(Character.Slash) && part.startsWith(Character.Slash)) {
       merged += part.slice(1)
-    } else if (!merged.endsWith(Character.Slash) && !part.startsWith(Character.Slash)) {
-      merged += Character.Slash + part
-    } else {
+    } else if (merged.endsWith(Character.Slash) || part.startsWith(Character.Slash)) {
       merged += part
+    } else {
+      merged += Character.Slash + part
     }
   }
   return merged

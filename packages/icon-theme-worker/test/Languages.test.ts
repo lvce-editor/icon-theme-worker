@@ -85,19 +85,8 @@ test('addLanguages should handle empty extensions array', () => {
   expect(Languages.getLanguageId('test.txt')).toBe('')
 })
 
-test('getLanguageId should return empty string for unknown file extension', () => {
-  const result = Languages.getLanguageId('unknown.xyz')
-  expect(result).toBe('')
-})
-
-test('getLanguageId should handle files without extensions', () => {
-  const result = Languages.getLanguageId('README')
-  expect(result).toBe('')
-})
-
-test('getLanguageId should handle empty filename', () => {
-  const result = Languages.getLanguageId('')
-  expect(result).toBe('')
+test.each(['unknown.xyz', 'README', ''])('getLanguageId returns an empty string for an unrecognized filename %j', (fileName) => {
+  expect(Languages.getLanguageId(fileName)).toBe('')
 })
 
 test('getLanguageId should be case insensitive', () => {
