@@ -14,7 +14,6 @@ beforeEach(() => {
 })
 
 const mockFetch = (
-  data: Readonly<typeof mockData> = mockData,
   etag: string = '"test-etag"',
   responseHeaders: Readonly<Record<string, string>> = {},
   headStatus: number = 200,
@@ -27,7 +26,7 @@ const mockFetch = (
         status: headStatus,
       })
     }
-    return Response.json(data, { headers: responseHeaders })
+    return Response.json(mockData, { headers: responseHeaders })
   })
 }
 
@@ -55,7 +54,7 @@ test('getJsonCached bypasses cache when useCache is false', async () => {
 })
 
 test('getJsonCached reads and writes the cache worker using the ETag key and namespace', async () => {
-  const fetchMock = mockFetch(mockData, '"test-etag"', { 'x-test-header': 'preserved' })
+  const fetchMock = mockFetch('"test-etag"', { 'x-test-header': 'preserved' })
   const storedItems = new Map<string, { body: ArrayBuffer; headers: Readonly<Record<string, string>>; status: number; statusText: string }>()
   const cacheMock = registerCacheMock({
     'Cache.getCacheStorageItem': (key: unknown, actualCacheName: unknown, actualBucketName: unknown, bucketOptions: unknown) => {
@@ -105,7 +104,7 @@ test('getJsonCached reads and writes the cache worker using the ETag key and nam
 })
 
 test('getJsonCached falls back to GET when a HEAD response has no ETag', async () => {
-  const fetchMock = mockFetch(mockData, '')
+  const fetchMock = mockFetch('')
   const cacheMock = registerCacheMock({
     'Cache.getCacheStorageItem': () => {
       throw new Error('cache should not be read')
@@ -122,7 +121,7 @@ test('getJsonCached falls back to GET when a HEAD response has no ETag', async (
 })
 
 test('getJsonCached falls back to GET when a HEAD response is not ok', async () => {
-  const fetchMock = mockFetch(mockData, '"test-etag"', {}, 404)
+  const fetchMock = mockFetch('"test-etag"', {}, 404)
   const cacheMock = registerCacheMock({})
   try {
     const result = await GetJsonCached.getJsonCached('https://example.com/api', true, bucketName, cacheName, locationProtocol)

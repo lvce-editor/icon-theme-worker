@@ -4,11 +4,12 @@ import { PlatformType } from '@lvce-editor/constants'
 import * as DoGetIconThemeJson from '../src/parts/DoGetIconThemeJson/DoGetIconThemeJson.ts'
 
 const originalFetch = globalThis.fetch
-const originalLocation = (globalThis as any).location
+const workerGlobals = globalThis as unknown as { location: { readonly protocol: string } | undefined }
+const originalLocation = workerGlobals.location
 
 beforeEach(() => {
   globalThis.fetch = originalFetch
-  ;(globalThis as any).location = originalLocation || { protocol: 'https:' }
+  workerGlobals.location = originalLocation || { protocol: 'https:' }
 })
 
 test('doGetIconThemeJson should return icon theme json for web platform with useCache false', async () => {

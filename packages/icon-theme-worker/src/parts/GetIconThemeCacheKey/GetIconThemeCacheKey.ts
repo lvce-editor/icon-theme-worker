@@ -4,11 +4,11 @@ const RE_WEAK = /^W\/"(.*)"$/
 const RE_STRONG = /^"(.*)"$/
 
 const getCacheHash = (etag: string): string => {
-  const weakMatch = etag.match(RE_WEAK)
+  const weakMatch = RE_WEAK.exec(etag)
   if (weakMatch) {
     return weakMatch[1]
   }
-  const strongMatch = etag.match(RE_STRONG)
+  const strongMatch = RE_STRONG.exec(etag)
   if (strongMatch) {
     return strongMatch[1]
   }

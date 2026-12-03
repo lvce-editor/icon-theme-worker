@@ -45,38 +45,14 @@ test('getFolderIcon should call getFolderNameIcon with folder name', () => {
   expect(typeof result).toBe('string')
 })
 
-test('getIcon should handle file dirent', () => {
-  const dirent: Dirent = { name: 'test.js', type: 1 } // File type
-
-  const result = GetIcon.getIcon(dirent)
-  expect(typeof result).toBe('string')
-})
-
-test('getIcon should handle directory dirent', () => {
-  const dirent: Dirent = { name: 'src', type: 2 } // Directory type
-
-  const result = GetIcon.getIcon(dirent)
-  expect(typeof result).toBe('string')
-})
-
-test('getIcon should handle expanded directory dirent', () => {
-  const dirent: Dirent = { name: 'src', type: 3 } // DirectoryExpanded type
-
-  const result = GetIcon.getIcon(dirent)
-  expect(typeof result).toBe('string')
-})
-
-test('getIcon should handle symlink file dirent', () => {
-  const dirent: Dirent = { name: 'test.js', type: 4 } // SymLinkFile type
-
-  const result = GetIcon.getIcon(dirent)
-  expect(typeof result).toBe('string')
-})
-
-test('getIcon should handle symlink folder dirent', () => {
-  const dirent: Dirent = { name: 'src', type: 5 } // SymLinkFolder type
-
-  const result = GetIcon.getIcon(dirent)
+test.each([
+  { description: 'file', name: 'test.js', type: 1 },
+  { description: 'directory', name: 'src', type: 2 },
+  { description: 'expanded directory', name: 'src', type: 3 },
+  { description: 'symlink file', name: 'test.js', type: 4 },
+  { description: 'symlink folder', name: 'src', type: 5 },
+] as const)('getIcon should handle $description dirent', ({ name, type }) => {
+  const result = GetIcon.getIcon({ name, type })
   expect(typeof result).toBe('string')
 })
 

@@ -29,10 +29,10 @@ test('getFileExtensionIndex should handle edge cases', () => {
 })
 
 test('getFileExtensionIndex should throw error for non-string input', () => {
-  expect(() => GetFileExtension.getFileExtensionIndex(null as any)).toThrow()
-  expect(() => GetFileExtension.getFileExtensionIndex(undefined as any)).toThrow()
-  expect(() => GetFileExtension.getFileExtensionIndex(123 as any)).toThrow()
-  expect(() => GetFileExtension.getFileExtensionIndex({} as any)).toThrow()
+  for (const invalidInput of [null, undefined, 123, {}]) {
+    // @ts-expect-error Verify callers without TypeScript receive an error for invalid input.
+    expect(() => GetFileExtension.getFileExtensionIndex(invalidInput)).toThrow()
+  }
 })
 
 test('getNthFileExtension should return correct index for valid startIndex', () => {
