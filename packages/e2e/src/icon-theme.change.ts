@@ -2,12 +2,13 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'icon-theme.change'
 
-export const test: Test = async ({ expect, Extension, FileSystem, IconTheme, Locator, Workspace }: Readonly<Parameters<typeof test>[0]>) => {
+export const test: Test = async ({ Command, expect, Extension, FileSystem, IconTheme, Locator }: Readonly<Parameters<typeof test>[0]>) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.xyz`, 'test')
   await FileSystem.mkdir(`${tmpDir}/test-folder`)
-  await Workspace.setUri(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  await Command.execute('Workspace.setUri', tmpDir)
   await Extension.addWebExtension(import.meta.resolve('../fixtures/sample.icon-theme'))
 
   // act
