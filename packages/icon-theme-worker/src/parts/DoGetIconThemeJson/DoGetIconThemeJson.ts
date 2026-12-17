@@ -1,5 +1,5 @@
 import { PlatformType } from '@lvce-editor/constants'
-import type { IconThemeExtension } from '../IconThemeExtension/IconThemeExtension.ts'
+import type { MaybeIconThemeExtension } from '../IconThemeExtension/IconThemeExtension.ts'
 import type { LoadedIconTheme } from '../LoadedIconTheme/LoadedIconTheme.ts'
 import * as FindMatchingIconThemeExtension from '../FindMatchingIconThemeExtension/FindMatchingIconThemeExtension.ts'
 import { getIconThemeJsonUrl } from '../GetIconThemeJsonUrl/GetIconThemeJsonUrl.ts'
@@ -8,14 +8,14 @@ import { getJsonCached } from '../GetJsonCached/GetJsonCached.ts'
 import { parseIconTheme } from '../IconTheme/IconTheme.ts'
 import { optimizeBuiltinIconTheme } from '../OptimizeBuiltinIconTheme/OptimizeBuiltinIconTheme.ts'
 
-const isDisabledIconTheme = (extensions: readonly IconThemeExtension[], iconThemeId: string): boolean => {
+const isDisabledIconTheme = (extensions: readonly MaybeIconThemeExtension[], iconThemeId: string): boolean => {
   return extensions.some((extension) => {
     return extension?.disabled && extension.iconThemes?.some((iconTheme) => iconTheme.id === iconThemeId)
   })
 }
 
 export const doGetIconThemeJson = async (
-  extensions: readonly IconThemeExtension[],
+  extensions: readonly MaybeIconThemeExtension[],
   iconThemeId: string,
   assetDir: string,
   platform: number,

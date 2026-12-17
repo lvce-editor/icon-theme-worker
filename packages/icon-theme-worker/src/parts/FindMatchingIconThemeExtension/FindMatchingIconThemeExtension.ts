@@ -1,4 +1,4 @@
-import type { IconThemeExtension } from '../IconThemeExtension/IconThemeExtension.ts'
+import type { MaybeIconThemeExtension } from '../IconThemeExtension/IconThemeExtension.ts'
 import { getExtensionRemoteUri } from '../GetExtensionRemoteUri/GetExtensionRemoteUri.ts'
 
 export interface MatchingIconThemeExtension {
@@ -12,7 +12,7 @@ export interface MatchingIconThemeExtension {
 
 // TODO handle case when extension json or properties are invalid / unexpected
 export const findMatchingIconThemeExtension = (
-  extensions: readonly IconThemeExtension[],
+  extensions: readonly MaybeIconThemeExtension[],
   iconThemeId: string,
   platform: number,
 ): MatchingIconThemeExtension | undefined => {

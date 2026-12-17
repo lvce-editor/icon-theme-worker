@@ -1,4 +1,4 @@
-import type { IconThemeExtension } from '../IconThemeExtension/IconThemeExtension.ts'
+import type { MaybeIconThemeExtension } from '../IconThemeExtension/IconThemeExtension.ts'
 import type { LoadedIconTheme } from '../LoadedIconTheme/LoadedIconTheme.ts'
 import { doGetIconThemeJson } from '../DoGetIconThemeJson/DoGetIconThemeJson.ts'
 import * as IconThemeState from '../IconThemeState/IconThemeState.ts'
@@ -13,7 +13,7 @@ import * as IconThemeState from '../IconThemeState/IconThemeState.ts'
 // or the extension host worker or another worker
 
 export const loadIconThemeJson = async (
-  extensions: readonly IconThemeExtension[],
+  extensions: readonly MaybeIconThemeExtension[],
   iconThemeId: string | null,
   assetDir: string,
   platform: number,

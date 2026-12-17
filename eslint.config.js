@@ -20,4 +20,9 @@ export default defineConfig([
     files: ['packages/e2e-integration/src/**/*.ts'],
     rules: { '@typescript-eslint/prefer-readonly-parameter-types': 'off' },
   },
+  {
+    // The @playwright/test override is still needed: test-with-playwright-worker pins 1.59.1.
+    files: ['package.json'],
+    rules: { 'eslint-config/no-overrides': 'off' },
+  },
 ])

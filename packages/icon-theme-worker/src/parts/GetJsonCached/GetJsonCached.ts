@@ -11,6 +11,18 @@ const getBucketOptions = (): { expires: number; quota: number } => {
   }
 }
 
+const fetchEtag = async (url: string): Promise<string> => {
+  try {
+    const headResponse = await fetch(url, { method: 'HEAD' })
+    if (!headResponse.ok) {
+      return ''
+    }
+    return headResponse.headers.get('etag') || ''
+  } catch {
+    return ''
+  }
+}
+
 export const getJsonCached = async (
   url: string,
   useCache: boolean,
@@ -24,20 +36,12 @@ export const getJsonCached = async (
     return getJson(url)
   }
 
+  const resolvedEtag = etag || (await fetchEtag(url))
+  if (!resolvedEtag) {
+    return getJson(url)
+  }
+
   try {
-    let resolvedEtag = etag
-    if (!resolvedEtag) {
-      const headResponse = await fetch(url, { method: 'HEAD' })
-      if (!headResponse.ok) {
-        throw new Error(headResponse.statusText)
-      }
-
-      resolvedEtag = headResponse.headers.get('etag') || ''
-      if (!resolvedEtag) {
-        return getJson(url)
-      }
-    }
-
     const cacheKey = await getIconThemeCacheKey(resolvedEtag, iconThemeId, locationProtocol)
     const bucketOptions = getBucketOptions()
     const cachedResponse = await CacheWorker.invoke<CacheWorker.CacheStorageItem | null>(

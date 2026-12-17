@@ -1,6 +1,6 @@
 import type { Rpc } from '@lvce-editor/rpc'
 
-type CacheWorkerCommandMap = Readonly<Record<string, (...args: readonly unknown[]) => unknown>>
+type CacheWorkerCommandMap = Readonly<Record<string, ((...args: readonly unknown[]) => unknown) | undefined>>
 
 export interface CacheStorageItem {
   readonly body: ArrayBuffer
