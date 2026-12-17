@@ -12,7 +12,7 @@ const optimizeIconPath = (iconPath: string): string => {
 }
 
 export const optimizeBuiltinIconTheme = (iconTheme: IconTheme, extensionId: string): IconTheme => {
-  if (extensionId !== vscodeIconsExtensionId || !iconTheme?.iconDefinitions) {
+  if (extensionId !== vscodeIconsExtensionId || !iconTheme.iconDefinitions) {
     return iconTheme
   }
   return {

@@ -10,3 +10,6 @@ export interface IconThemeExtension {
   readonly path?: string
   readonly uri?: string
 }
+
+// Extension lists arrive over RPC, so entries are not guaranteed to be objects.
+export type MaybeIconThemeExtension = IconThemeExtension | null | undefined

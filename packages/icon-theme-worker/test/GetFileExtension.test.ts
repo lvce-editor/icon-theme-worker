@@ -31,7 +31,7 @@ test('getFileExtensionIndex should handle edge cases', () => {
 test('getFileExtensionIndex should throw error for non-string input', () => {
   for (const invalidInput of [null, undefined, 123, {}]) {
     // @ts-expect-error Verify callers without TypeScript receive an error for invalid input.
-    expect(() => GetFileExtension.getFileExtensionIndex(invalidInput)).toThrow()
+    expect(() => GetFileExtension.getFileExtensionIndex(invalidInput)).toThrow('expected value to be of type string')
   }
 })
 
