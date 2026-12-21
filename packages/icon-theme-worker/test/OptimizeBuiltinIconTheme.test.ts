@@ -9,7 +9,7 @@ test('optimizes vscode-icons paths', () => {
     },
   }
 
-  expect(optimizeBuiltinIconTheme(iconTheme, 'builtin.vscode-icons')).toEqual({
+  expect(optimizeBuiltinIconTheme(iconTheme, 'builtin.vscode-icons')).toStrictEqual({
     iconDefinitions: {
       _file: '/file-icons/default_file.svg',
       _file_light: '',

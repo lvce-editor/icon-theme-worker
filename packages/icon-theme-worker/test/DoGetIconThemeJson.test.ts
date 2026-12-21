@@ -24,7 +24,7 @@ test('doGetIconThemeJson should return icon theme json for web platform with use
   const result = await DoGetIconThemeJson.doGetIconThemeJson([], 'test-theme', '/assets', PlatformType.Web, false, '')
 
   expect(result).toBeDefined()
-  expect(result?.json).toEqual(mockJson)
+  expect(result?.json).toStrictEqual(mockJson)
   expect(result?.extensionBaseUrl).toBe('/assets/extensions/builtin.test-theme')
 })
 
@@ -40,7 +40,7 @@ test('doGetIconThemeJson should return icon theme json for web platform with use
   const result = await DoGetIconThemeJson.doGetIconThemeJson([], 'test-theme', '/assets', PlatformType.Web, true, '')
 
   expect(result).toBeDefined()
-  expect(result?.json).toEqual(mockJson)
+  expect(result?.json).toStrictEqual(mockJson)
   expect(result?.extensionBaseUrl).toBe('/assets/extensions/builtin.test-theme')
 })
 
@@ -96,7 +96,7 @@ test('doGetIconThemeJson should use optimized paths for builtin vscode-icons on 
 
   const result = await DoGetIconThemeJson.doGetIconThemeJson(extensions, 'vscode-icons', '/abc', PlatformType.Electron, false, 'abc')
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     extensionBaseUrl: '/abc',
     extensionPath: '/usr/lib/lvce/resources/app/static/abc/extensions/builtin.vscode-icons',
     extensionRemoteUri: '',

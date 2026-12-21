@@ -103,7 +103,7 @@ test('getIcons should use expanded folder icon for expanded folder requests', ()
     { expanded: true, name: 'packages', type: 2 },
   ])
 
-  expect(result).toEqual(['/remote/folder-packages.svg', '/remote/folder-packages-open.svg'])
+  expect(result).toStrictEqual(['/remote/folder-packages.svg', '/remote/folder-packages-open.svg'])
 })
 
 test('getFileNameIcon should handle empty filename', () => {

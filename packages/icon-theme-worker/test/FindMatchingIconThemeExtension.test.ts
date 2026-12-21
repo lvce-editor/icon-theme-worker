@@ -18,7 +18,7 @@ test('findMatchingIconThemeExtension ignores disabled extensions', () => {
 })
 
 test('findMatchingIconThemeExtension returns enabled extensions', () => {
-  expect(findMatchingIconThemeExtension([extension], 'vscode-icons', PlatformType.Electron)).toEqual({
+  expect(findMatchingIconThemeExtension([extension], 'vscode-icons', PlatformType.Electron)).toStrictEqual({
     ...extension.iconThemes[0],
     extensionId: undefined,
     extensionPath: extension.path,

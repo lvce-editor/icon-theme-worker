@@ -23,7 +23,7 @@ test('getJson should return parsed JSON when fetch succeeds', async () => {
 
   const result = await GetJson.getJson('https://example.com/api')
 
-  expect(result).toEqual(mockData)
+  expect(result).toStrictEqual(mockData)
 })
 
 test('getJson should throw VError when response is not ok', async () => {
@@ -81,6 +81,6 @@ test('getJson should handle different data types', async () => {
 
     const result = await GetJson.getJson('https://example.com/api')
 
-    expect(result).toEqual(testCase.expected)
+    expect(result).toStrictEqual(testCase.expected)
   }
 })
