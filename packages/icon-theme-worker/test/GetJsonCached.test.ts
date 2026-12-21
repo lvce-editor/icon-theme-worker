@@ -4,6 +4,9 @@ import * as CacheWorker from '../src/parts/CacheWorker/CacheWorker.ts'
 import { getIconThemeCacheKey } from '../src/parts/GetIconThemeCacheKey/GetIconThemeCacheKey.ts'
 import * as GetJsonCached from '../src/parts/GetJsonCached/GetJsonCached.ts'
 
+// Response.json() creates objects in the Node realm, so their constructor differs from the test realm's Object
+const toTestRealm = (value: unknown): object => ({ ...(value as object) })
+
 const cacheName = 'test-cache'
 const bucketName = 'test-bucket'
 const locationProtocol = 'https:'
@@ -45,7 +48,7 @@ test('getJsonCached bypasses cache when useCache is false', async () => {
   const cacheMock = registerCacheMock({})
   try {
     const result = await GetJsonCached.getJsonCached('https://example.com/api', false, bucketName, cacheName, locationProtocol)
-    expect(result).toEqual(mockData)
+    expect(toTestRealm(result)).toStrictEqual(mockData)
     expect(fetchMock).toHaveBeenCalledTimes(1)
     expect(fetchMock.mock.calls[0][1]?.method).toBeUndefined()
   } finally {
@@ -60,7 +63,7 @@ test('getJsonCached reads and writes the cache worker using the ETag key and nam
     'Cache.getCacheStorageItem': (key: unknown, actualCacheName: unknown, actualBucketName: unknown, bucketOptions: unknown) => {
       expect(actualCacheName).toBe(cacheName)
       expect(actualBucketName).toBe(bucketName)
-      expect(bucketOptions).toEqual({ expires: expect.any(Number), quota: 1000 * 1024 * 1024 })
+      expect(bucketOptions).toStrictEqual({ expires: expect.any(Number), quota: 1000 * 1024 * 1024 })
       return storedItems.get(String(key)) || null
     },
     'Cache.setCacheStorageItem': (
@@ -73,7 +76,7 @@ test('getJsonCached reads and writes the cache worker using the ETag key and nam
     ) => {
       expect(actualCacheName).toBe(cacheName)
       expect(actualBucketName).toBe(bucketName)
-      expect(bucketOptions).toEqual({ expires: expect.any(Number), quota: 1000 * 1024 * 1024 })
+      expect(bucketOptions).toStrictEqual({ expires: expect.any(Number), quota: 1000 * 1024 * 1024 })
       storedItems.set(String(key), {
         body: body as ArrayBuffer,
         headers: headers as Readonly<Record<string, string>>,
@@ -88,12 +91,12 @@ test('getJsonCached reads and writes the cache worker using the ETag key and nam
     const result2 = await GetJsonCached.getJsonCached('https://example.com/api', true, bucketName, cacheName, locationProtocol)
     const expectedKey = await getIconThemeCacheKey('"test-etag"', '-', locationProtocol)
 
-    expect(result1).toEqual(mockData)
-    expect(result2).toEqual(mockData)
+    expect(toTestRealm(result1)).toStrictEqual(mockData)
+    expect(toTestRealm(result2)).toStrictEqual(mockData)
     expect(fetchMock).toHaveBeenCalledTimes(3)
     expect(getRequestMethods(fetchMock).filter((method) => method === 'GET')).toHaveLength(1)
     expect(storedItems.has(expectedKey)).toBe(true)
-    expect(storedItems.get(expectedKey)?.headers).toEqual({
+    expect(storedItems.get(expectedKey)?.headers).toStrictEqual({
       'content-length': '1',
       'content-type': 'application/json',
       'x-test-header': 'preserved',
@@ -112,9 +115,9 @@ test('getJsonCached falls back to GET when a HEAD response has no ETag', async (
   })
   try {
     const result = await GetJsonCached.getJsonCached('https://example.com/api', true, bucketName, cacheName, locationProtocol)
-    expect(result).toEqual(mockData)
+    expect(toTestRealm(result)).toStrictEqual(mockData)
     expect(fetchMock).toHaveBeenCalledTimes(2)
-    expect(getRequestMethods(fetchMock)).toEqual(['HEAD', 'GET'])
+    expect(getRequestMethods(fetchMock)).toStrictEqual(['HEAD', 'GET'])
   } finally {
     cacheMock[Symbol.dispose]()
   }
@@ -125,8 +128,8 @@ test('getJsonCached falls back to GET when a HEAD response is not ok', async () 
   const cacheMock = registerCacheMock({})
   try {
     const result = await GetJsonCached.getJsonCached('https://example.com/api', true, bucketName, cacheName, locationProtocol)
-    expect(result).toEqual(mockData)
-    expect(getRequestMethods(fetchMock)).toEqual(['HEAD', 'GET'])
+    expect(toTestRealm(result)).toStrictEqual(mockData)
+    expect(getRequestMethods(fetchMock)).toStrictEqual(['HEAD', 'GET'])
   } finally {
     cacheMock[Symbol.dispose]()
   }
@@ -141,7 +144,7 @@ test('getJsonCached falls back to GET when cache RPC is unavailable', async () =
   })
   try {
     const result = await GetJsonCached.getJsonCached('https://example.com/api', true, bucketName, cacheName, locationProtocol)
-    expect(result).toEqual(mockData)
+    expect(toTestRealm(result)).toStrictEqual(mockData)
     expect(fetchMock).toHaveBeenCalledTimes(2)
     expect(getRequestMethods(fetchMock).filter((method) => method === 'GET')).toHaveLength(1)
   } finally {
@@ -161,7 +164,7 @@ test('getJsonCached falls back to GET when cached JSON is malformed', async () =
   })
   try {
     const result = await GetJsonCached.getJsonCached('https://example.com/api', true, bucketName, cacheName, locationProtocol)
-    expect(result).toEqual(mockData)
+    expect(toTestRealm(result)).toStrictEqual(mockData)
     expect(fetchMock).toHaveBeenCalledTimes(2)
   } finally {
     cacheMock[Symbol.dispose]()
@@ -180,7 +183,7 @@ test('getJsonCached falls back to GET when the cache worker reports a failed wri
   })
   try {
     const result = await GetJsonCached.getJsonCached('https://example.com/api', true, bucketName, cacheName, locationProtocol)
-    expect(result).toEqual(mockData)
+    expect(toTestRealm(result)).toStrictEqual(mockData)
     expect(fetchMock).toHaveBeenCalledTimes(3)
   } finally {
     cacheMock[Symbol.dispose]()
