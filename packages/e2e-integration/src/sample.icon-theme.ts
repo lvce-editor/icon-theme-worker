@@ -10,7 +10,7 @@ export const test: Test = async ({ BaseUrl, expect, Extension, FileSystem, IconT
   await FileSystem.writeFile(`${tmpDir}/test.xyz`, 'test')
   await FileSystem.mkdir(`${tmpDir}/test-folder`)
   await Workspace.setUri(tmpDir)
-  await Extension.addWebExtension(new URL('../fixtures/sample.icon-theme', import.meta.url).href)
+  await using _extension = await Extension.addWebExtension(new URL('../fixtures/sample.icon-theme', import.meta.url).href)
 
   // act
   await IconTheme.setIconTheme('test-icon-theme')

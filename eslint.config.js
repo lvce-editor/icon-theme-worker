@@ -25,4 +25,9 @@ export default defineConfig([
     files: ['package.json'],
     rules: { 'eslint-config/no-overrides': 'off' },
   },
+  {
+    // test-worker's Test parameter type is not readonly, so this rule reports unchanged e2e files.
+    files: ['packages/e2e/**', 'packages/e2e-integration/**'],
+    rules: { '@typescript-eslint/prefer-readonly-parameter-types': 'off' },
+  },
 ])
